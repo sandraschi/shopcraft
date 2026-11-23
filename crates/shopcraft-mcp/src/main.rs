@@ -31,7 +31,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Run MCP 2024-11-05 stdio server for every mode
+    /// Run MCP 2026-07-28 stdio server for every mode
     Mcp,
     /// Show the selected mode status
     Status,
