@@ -6,6 +6,10 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 
+[lib]
+name = "shopcraft_app"
+path = "src/lib.rs"
+
 [[bin]]
 name = "shopcraft-app"
 path = "src/main.rs"
