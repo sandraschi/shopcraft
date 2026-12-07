@@ -8,3 +8,7 @@ dist/
 *.db-shm
 .DS_Store
 Thumbs.db
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
