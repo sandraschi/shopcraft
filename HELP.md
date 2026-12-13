@@ -57,7 +57,9 @@ shopcraft --mode digital tool digital_catalog
 ## Common Pitfalls & Safety
 
 - **Not a certified cash register.** Nothing in this repo says the retail till meets the Austrian
-  Registrierkassenpflicht (RKSV); check before using it for cash sales.
+  Registrierkassenpflicht (RKSV); check before using it for cash sales. There is no signature
+  creation device, so receipts carry no RKSV signature and print "KEIN RKSV-BELEG - Demo, ohne
+  Signatur" instead.
 - **Each shop counts its own stock.** A sale changes that mode's quantity; the warehouse moves
   only when StockCraft drains its inbox.
 - **Browser checkout does not create an order yet**; the storefront only shows the catalog.

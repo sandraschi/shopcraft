@@ -301,7 +301,14 @@ mod tests {
 
         let text = store.format_receipt_text(&r1.receipt_no).expect("print");
         assert!(text.contains("ATELIER NORD VIENNA"));
-        assert!(text.contains(&r1.rksv_sig));
+        // No signature device: the receipt says so and shows no fake signature.
+        assert_eq!(r1.rksv_sig, crate::models::NO_RKSV_SIGNATURE);
+        assert!(text.contains("KEIN RKSV-BELEG"));
+        assert!(!text.contains("Sig:"));
+        assert!(!crate::models::has_real_rksv_signature("RKSV-1A2B3C4D-1"));
+        assert!(crate::models::has_real_rksv_signature(
+            "_R1-AT1_KASSE-01_..."
+        ));
 
         // Storno restores stock and reverses net cash
         let storno = store.storno_receipt(&r1.receipt_no).expect("storno");

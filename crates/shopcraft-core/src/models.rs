@@ -1,5 +1,16 @@
 use serde::{Deserialize, Serialize};
 
+/// Stored in `Receipt::rksv_sig` while no signature creation device is
+/// connected: the receipt has no RKSV signature.
+pub const NO_RKSV_SIGNATURE: &str = "NONE";
+
+/// Whether a stored value is an RKSV machine-readable code (it starts with
+/// `_R1-AT`). Anything else, including the `RKSV-...` values older
+/// versions stored, is printed as unsigned.
+pub fn has_real_rksv_signature(value: &str) -> bool {
+    value.starts_with("_R1-AT")
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PosItem {
     pub sku: String,
@@ -67,6 +78,8 @@ pub struct Receipt {
     pub card_paid_cents: i64,
     pub voucher_paid_cents: i64,
     pub change_cents: i64,
+    /// RKSV machine-readable code, or [`NO_RKSV_SIGNATURE`]. ShopCraft has no
+    /// signature creation device yet, so new receipts store the latter.
     pub rksv_sig: String,
     pub created_at: String,
     pub lines: Vec<ReceiptLine>,

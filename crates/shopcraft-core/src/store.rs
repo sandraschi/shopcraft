@@ -400,11 +400,10 @@ impl PosStore {
         let now = Utc::now();
         let receipt_no = format!("POS-{}-{:04}", now.format("%Y%m%d"), count + 1);
         let created_at = now.to_rfc3339();
-        let rksv_sig = format!(
-            "RKSV-{:08X}-{}",
-            (total_cents as u64).wrapping_mul(2654435761) & 0xFFFF_FFFF,
-            count + 1
-        );
+        // No signature creation device is connected, so there is no RKSV
+        // signature. The old value here was a hash of the total that looked
+        // like one; it must not be printed as if it were.
+        let rksv_sig = crate::models::NO_RKSV_SIGNATURE.to_string();
 
         tx.execute(
             r#"
@@ -493,7 +492,7 @@ impl PosStore {
         let now = Utc::now();
         let storno_no = format!("POS-{}-{:04}", now.format("%Y%m%d"), count + 1);
         let created_at = now.to_rfc3339();
-        let rksv_sig = format!("RKSV-STORNO-{:04}", count + 1);
+        let rksv_sig = crate::models::NO_RKSV_SIGNATURE.to_string();
 
         let net_cash_orig = orig.cash_paid_cents - orig.change_cents;
         tx.execute(
@@ -787,7 +786,12 @@ impl PosStore {
             ));
         }
         out.push_str("------------------------------------------\n");
-        out.push_str(&format!("Sig: {}\n", r.rksv_sig));
+        if crate::models::has_real_rksv_signature(&r.rksv_sig) {
+            out.push_str(&format!("Sig: {}\n", r.rksv_sig));
+        } else {
+            out.push_str("KEIN RKSV-BELEG - Demo, ohne Signatur\n");
+            out.push_str("Not an RKSV receipt - demo, unsigned\n");
+        }
         out.push_str("==========================================\n");
         Ok(out)
     }
