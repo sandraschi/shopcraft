@@ -1,23 +1,17 @@
-# ShopCraft v0.1.0
+# ShopCraft v0.1.1
 
-First release.
+## What is new
 
-## What it does
-
-- One app, eight shop modes: retail, web, amazon, subscription, digital, wholesale, ticket and rental.
-- Retail: shifts, split payment, cancellations, end-of-day report, opening hours and staff roster.
-- Receipts say "not an RKSV receipt": there is no certified Austrian cash register signature in this app.
-- An HTML storefront with product photos. Its checkout does not write orders to the shop yet.
-- Everything is offline and local. No live payment, carrier or marketplace connection; see the README feature matrix for what is planned.
-- English and Deutsch, skins, tabbed Help Center.
+- Shared window library updated to craft-biz v0.3.13: AI keys kept in the system credential store instead of a plain text file, and a saved zoom that is applied correctly.
+- Fixed: The programs start on a Windows without the Visual C++ runtime. Before, they needed `VCRUNTIME140.dll` and did not start on a fresh Windows.
+- Fixed: No black console window beside the app.
 
 ## Downloads (Windows x64)
 
-- `shopcraft-0.1.0-setup.exe`: installer for your user account, no admin rights needed.
+- `shopcraft-0.1.1-setup.exe`: installer for your user account, no admin rights needed.
 - `shopcraft-app.exe`: the desktop window.
 - `shopcraft.exe`: command line and MCP server.
-- `shopcraft-v0.1.0.mcpb`: extension for Claude Desktop.
-- `shopcraft-0.1.0-windows-x64-portable.zip`: the same programs in one folder.
+- `shopcraft-v0.1.1.mcpb`: extension for Claude Desktop.
 - `SHA256SUMS.txt`: checksums.
 
 The files are not code-signed. If Windows SmartScreen warns, choose More info > Run anyway.
