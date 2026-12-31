@@ -19,6 +19,8 @@ use shopcraft_core::models::{CalendarDay, Employee, OpeningHour, PosItem, PosSta
 use shopcraft_core::sales::SalesPoint;
 use shopcraft_core::suite::ShopSuite;
 
+pub type ShopShell = Shell<ShopApp>;
+
 pub struct ShopApp {
     suite: ShopSuite,
     items: Vec<PosItem>,
